@@ -353,6 +353,31 @@
         </div>
         <i class="ti ti-arrow-right link-arrow"></i>
       </a>
+
+      <div class="divider"></div>
+      <span class="section-label">Payment Address</span>
+
+      <div class="link-btn" data-address="bc1ql7739ch78nx23e5wc5qpyxgcgtvxejh7fzsfvj" onclick="copyAddress(this)">
+        <div class="link-left">
+          <div class="link-icon icon-orange"><i class="ti ti-currency-bitcoin"></i></div>
+          <div>
+            <div class="link-label">Bitcoin (BTC)</div>
+            <div class="link-sub">bc1ql7739c…7fzsfvj · Click to Copy</div>
+          </div>
+        </div>
+        <i class="ti ti-copy link-arrow"></i>
+      </div>
+
+      <div class="link-btn" data-address="LZy9o8agiA6TAWfgQEsBRDmbRHen5S8tVC" onclick="copyAddress(this)">
+        <div class="link-left">
+          <div class="link-icon icon-rose"><i class="ti ti-coin"></i></div>
+          <div>
+            <div class="link-label">Litecoin (LTC)</div>
+            <div class="link-sub">LZy9o8agiA…en5S8tVC · Click to Copy</div>
+          </div>
+        </div>
+        <i class="ti ti-copy link-arrow"></i>
+      </div>
     </div>
 
     <p class="footer">𝐌𝐚𝐱𝐢 · 2026</p>
@@ -380,6 +405,20 @@
       sub.classList.add('copied-msg');
       setTimeout(() => {
         sub.textContent = 'Discord · Click to Copy';
+        sub.classList.remove('copied-msg');
+      }, 2000);
+    }
+
+    // Copy payment address (BTC / LTC)
+    function copyAddress(btn) {
+      const addr = btn.dataset.address;
+      const sub = btn.querySelector('.link-sub');
+      if (!sub.dataset.original) sub.dataset.original = sub.textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(addr);
+      sub.textContent = '✓ Copied!';
+      sub.classList.add('copied-msg');
+      setTimeout(() => {
+        sub.textContent = sub.dataset.original;
         sub.classList.remove('copied-msg');
       }, 2000);
     }
